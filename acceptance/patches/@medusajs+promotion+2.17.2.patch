@@ -1,0 +1,14 @@
+diff --git a/node_modules/@medusajs/promotion/dist/utils/compute-actions/build-promotion-rule-query-filter-from-context.js b/node_modules/@medusajs/promotion/dist/utils/compute-actions/build-promotion-rule-query-filter-from-context.js
+index 4da2e84..0638c39 100644
+--- a/node_modules/@medusajs/promotion/dist/utils/compute-actions/build-promotion-rule-query-filter-from-context.js
++++ b/node_modules/@medusajs/promotion/dist/utils/compute-actions/build-promotion-rule-query-filter-from-context.js
+@@ -8,6 +8,9 @@ const postgresql_1 = require("@mikro-orm/postgresql");
+  * @returns
+  */
+ async function buildPromotionRuleQueryFilterFromContext(context, sharedContext) {
++    if (process.env.MEDUSA_DISABLE_PROMOTION_PREFILTERING === "true") {
++        return null;
++    }
+     const { items = [], shipping_methods: shippingMethods = [], ...restContext } = context;
+     let flattenItemsPropsValuesArray = (0, utils_1.flattenObjectToKeyValuePairs)(items);
+     flattenItemsPropsValuesArray = Object.fromEntries(Object.entries(flattenItemsPropsValuesArray).map(([k, v]) => [

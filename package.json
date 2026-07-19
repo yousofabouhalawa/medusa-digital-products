@@ -1,0 +1,107 @@
+{
+  "name": "medusa-plugin-digital-products",
+  "version": "0.2.2",
+  "description": "Digital products, licensing, entitlement, activation, and secure download management for Medusa v2.",
+  "author": {
+    "name": "Yousof Abouhalawa",
+    "email": "me@yousofabouhalawa.com",
+    "url": "https://yousofabouhalawa.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YousofAbouhalawa/medusa-digital-products.git"
+  },
+  "homepage": "https://github.com/YousofAbouhalawa/medusa-digital-products#readme",
+  "bugs": {
+    "url": "https://github.com/YousofAbouhalawa/medusa-digital-products/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    ".medusa/server",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./workflows": "./.medusa/server/src/workflows/index.js",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./providers/*": "./.medusa/server/src/providers/*/index.js",
+    "./*": "./.medusa/server/src/*.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
+  "keywords": [
+    "medusa",
+    "medusa-v2",
+    "medusa-plugin",
+    "medusa-plugin-integration",
+    "medusa-plugin-other",
+    "digital-products",
+    "software-licensing",
+    "entitlements",
+    "license-keys",
+    "secure-downloads",
+    "fulfillment",
+    "digital-fulfillment"
+  ],
+  "scripts": {
+    "build": "medusa plugin:build",
+    "dev": "medusa plugin:develop",
+    "lint": "medusa lint",
+    "test": "npm run build && npm run test:unit",
+    "test:unit": "node --test tests/*.test.cjs",
+    "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:acceptance": "bash scripts/run-acceptance.sh",
+    "test:package": "node scripts/verify-package.mjs",
+    "release:check": "npm run lint && npm test && npm run test:package",
+    "prepublishOnly": "npm run release:check"
+  },
+  "devDependencies": {
+    "@medusajs/admin-sdk": "2.17.2",
+    "@medusajs/cli": "2.17.2",
+    "@medusajs/eslint-plugin": "2.17.2",
+    "@medusajs/framework": "2.17.2",
+    "@medusajs/icons": "2.17.2",
+    "@medusajs/js-sdk": "2.17.2",
+    "@medusajs/medusa": "2.17.2",
+    "@medusajs/test-utils": "2.17.2",
+    "@medusajs/ui": "4.1.19",
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.2.25",
+    "eslint": "^9.0.0",
+    "jest": "^29.7.0",
+    "jiti": "^2.0.0",
+    "pg-god": "^1.0.12",
+    "prop-types": "^15.8.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2",
+    "vite": "^5.2.11",
+    "yalc": "^1.0.0-pre.53"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.17.0",
+    "@medusajs/framework": "^2.17.0",
+    "@medusajs/icons": "^2.17.0",
+    "@medusajs/js-sdk": "^2.17.0",
+    "@medusajs/medusa": "^2.17.0",
+    "@medusajs/ui": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@11.6.4"
+}

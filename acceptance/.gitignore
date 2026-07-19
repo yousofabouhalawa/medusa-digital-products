@@ -1,0 +1,6 @@
+.medusa
+node_modules
+server.log
+publishable-key.txt
+static
+vendor

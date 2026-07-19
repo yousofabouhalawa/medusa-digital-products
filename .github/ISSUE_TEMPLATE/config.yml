@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: mailto:me@yousofabouhalawa.com
+    about: Report vulnerabilities privately and never include live credentials.
+  - name: Medusa support
+    url: https://discord.gg/medusajs
+    about: Ask general Medusa framework questions in the Medusa community.

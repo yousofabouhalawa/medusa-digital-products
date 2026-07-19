@@ -1,0 +1,36 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish verified package
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11.6.4
+      - run: npm ci
+      - name: Verify release tag matches package version
+        run: test "${GITHUB_REF_NAME}" = "v$(node -p "require('./package.json').version")"
+      - run: npm run release:check
+      - run: npm publish --access public --provenance
+        env:
+          # Only needed to bootstrap the first publication. OIDC is preferred automatically
+          # after npm Trusted Publishing is configured for this workflow.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
